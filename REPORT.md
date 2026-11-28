@@ -109,11 +109,14 @@ The tests cannot prove that no message is lost. For that, the evidence is the lo
   - `REPORT.md`: AI assistance was used to improve wording, clarity and simple English in several sections.
 
 - **Validation steps:**
-  - I reviewed the application log after my changes and checked that the number flow matched the target behaviour.
+  - I ran `./gradlew bootRun` and reviewed the application log after my changes to check that the number flow matched the target behaviour.
   - I ran the project tests with `./gradlew test`.
   - I ran `./gradlew ktlintFormat` and `./gradlew ktlintCheck`.
   - I ran `./gradlew check` and confirmed that the build finished successfully with the disabled tests removed.
-  - I also checked that `ModularityTests` passed and that no module dependency violations remained.
+  - I checked that `ModularityTests` passed and that no module dependency violations remained.
+  - During validation, I corrected the routing code after one version did not compile, removed trailing spaces with `ktlintFormat`, and checked that the final module dependencies and message flow matched the target.
+
+- **Citations:** none. No external code snippets or external sources were adapted. The implementation and report were based on the lab guide and the starter project.
 
 - **Human-reviewed:**
   - I drew `diagrams/before.png` myself and decided its final structure after reviewing the starter code and the agent's feedback.
