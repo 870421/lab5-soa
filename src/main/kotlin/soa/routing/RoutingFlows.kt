@@ -9,7 +9,7 @@ import org.springframework.integration.dsl.MessageChannels
 import org.springframework.integration.dsl.PublishSubscribeChannelSpec
 import org.springframework.integration.dsl.integrationFlow
 import soa.numbers.NumberData
-import soa.odd.OddNumberData
+import soa.routing.internal.Parity
 
 private val logger = LoggerFactory.getLogger("soa.Lab5")
 
@@ -23,12 +23,12 @@ class RoutingFlows {
     @Bean
     fun oddChannel(): PublishSubscribeChannelSpec<*> = MessageChannels.publishSubscribe()
 
-    /** Routes every number by parity. Odd numbers are the ones the odd module accepts. */
+    /** Routes every number by parity, using only NumberData. */
     @Bean
     fun routerFlow(): IntegrationFlow =
         integrationFlow("numberChannel") {
             route { m: NumberData ->
-                val channel = if (runCatching { OddNumberData(m.data) }.isSuccess) "oddChannel" else "evenChannel"
+                val channel = if (Parity.isEven(m.data)) "evenChannel" else "oddChannel"                
                 logger.info("🔀 Router: {} → {}", m.data, channel)
                 channel
             }
