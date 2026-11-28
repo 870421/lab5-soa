@@ -28,7 +28,7 @@ class RoutingFlows {
     fun routerFlow(): IntegrationFlow =
         integrationFlow("numberChannel") {
             route { m: NumberData ->
-                val channel = if (Parity.isEven(m.data)) "evenChannel" else "oddChannel"                
+                val channel = if (Parity.isEven(m.data)) "evenChannel" else "oddChannel"
                 logger.info("🔀 Router: {} → {}", m.data, channel)
                 channel
             }
